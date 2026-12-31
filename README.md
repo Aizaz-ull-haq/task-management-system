@@ -1,6 +1,7 @@
 # Task Management System
 
-A small Flask task manager built to practise DevOps. It is a cloud computing group
+A Flask task manager where each user manages their own tasks, built to practise
+DevOps. It is a cloud computing group
 project: the app is kept simple, and the focus is on Git, Docker, Jenkins, GitHub
 Actions and Microsoft Azure.
 
