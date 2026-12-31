@@ -1,0 +1,87 @@
+# Runs on every push to main: test, build, push, deploy and verify.
+# Run it by hand with an older image tag to roll back.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Older image tag to put back (rollback)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+env:
+  IMAGE: aizazullhaq/task-management-system
+  RESOURCE_GROUP: rg-task-management
+  APP_NAME: tms-flask-bc4198
+  APP_URL: https://tms-flask-bc4198.azurewebsites.net
+
+jobs:
+  checks:
+    name: Checks
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Build and push image
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      deploy: ${{ steps.target.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Sign in to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: aizazullhaq
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build the image
+        run: docker build --build-arg APP_VERSION="$GITHUB_SHA-github" -t "$IMAGE:$GITHUB_SHA-github" .
+      - name: Push the image
+        run: docker push "$IMAGE:$GITHUB_SHA-github"
+      - name: Decide whether this pipeline deploys
+        id: target
+        run: |
+          deploy=$(sh scripts/should_deploy.sh github)
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: Deploy to Azure and verify
+    needs: publish
+    # Runs after a successful publish, or on its own for a rollback.
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (needs.publish.result == 'success' && needs.publish.outputs.deploy == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # lets Azure check this workflow's identity (OIDC), so no password is stored
+    environment:
+      name: production
+      url: ${{ env.APP_URL }}
+    env:
+      TAG: ${{ inputs.image_tag || format('{0}-github', github.sha) }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Sign in to Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy the image
+        run: sh scripts/deploy.sh "$IMAGE" "$TAG" "$RESOURCE_GROUP" "$APP_NAME"
+      - name: Verify the live site
+        run: sh scripts/verify.sh "$APP_URL" "$TAG"
