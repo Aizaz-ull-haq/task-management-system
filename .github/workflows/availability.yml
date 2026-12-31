@@ -1,0 +1,23 @@
+# Free availability check: asks the live site for /health every 30 minutes.
+# A failed run means the site was down, and GitHub notifies the repository owner.
+name: Availability check
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    name: Check the live site
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask for /health
+        run: |
+          curl --fail --silent --show-error --max-time 30 \
+            --retry 3 --retry-delay 10 --retry-all-errors \
+            --write-out '\nHTTP %{http_code} in %{time_total}s\n' \
+            https://tms-flask-bc4198.azurewebsites.net/health

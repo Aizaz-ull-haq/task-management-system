@@ -1,9 +1,10 @@
 # Task Management System
 
 A Flask task manager where each user manages their own tasks, built to practise
-DevOps. It is a cloud computing group
-project: the app is kept simple, and the focus is on Git, Docker, Jenkins, GitHub
-Actions and Microsoft Azure.
+DevOps. It is a cloud computing group project: the app is kept simple, and the
+focus is on Git, Docker, Jenkins, GitHub Actions and Microsoft Azure.
+
+Live site: https://tms-flask-bc4198.azurewebsites.net
 
 ## Features
 
@@ -64,6 +65,24 @@ All settings are environment variables. Never commit real secret values.
 | `DATABASE_PATH` | Where the SQLite file is saved | `instance/tasks.db` |
 | `APP_VERSION` | Version shown by `/health` | `dev` |
 | `COOKIE_SECURE` | Set to `1` when the site uses HTTPS | `0` |
+
+## Pipelines
+
+Two pipelines test, build, publish and deploy this app to the same Azure web app:
+
+- **GitHub Actions:** `.github/workflows/ci.yml` checks pull requests and
+  `deploy.yml` releases `main`. It signs in to Azure with OIDC, so no Azure
+  password is stored.
+- **Jenkins:** `Jenkinsfile`, with the setup described in `jenkins/README.md`.
+
+They never deploy at the same time: `deploy-target.txt` contains `github` or
+`jenkins`, and only that pipeline deploys the commit. The other one still tests,
+builds and publishes its own image. Change the file in a pull request to switch.
+
+Image tags are the commit ID plus the pipeline, for example `<commit>-github`.
+`/health` shows the same value, so you can see which pipeline released the site.
+
+See `docs/MONITORING.md` for logs, common problems and rollbacks.
 
 ## How we work
 
