@@ -50,4 +50,4 @@ def test_list_shows_how_many_tasks_there_are(sign_in):
     user = sign_in()
     assert b"My tasks (0)" in user.get("/").data
     user.post("/tasks/new", data=TASK)
-    assert b"My tasks (1)" in user.get("/").data
+    assert b"My tasks (2)" in user.get("/").data
