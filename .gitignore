@@ -1,0 +1,17 @@
+# Private working notes and course material
+PROGRESS.md
+Assignment.txt
+
+# Secrets and local settings
+.env
+
+# Local database
+instance/
+*.db
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
