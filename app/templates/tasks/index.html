@@ -8,6 +8,10 @@
   </div>
   <form class="filters" method="get" action="{{ url_for('tasks.index') }}">
     <div>
+      <label for="q">Search</label>
+      <input id="q" name="q" type="search" value="{{ search }}" maxlength="{{ max_search }}">
+    </div>
+    <div>
       <label for="status">Status</label>
       <select id="status" name="status">
         <option value="">All</option>

@@ -10,6 +10,7 @@ from .db import get_db
 bp = Blueprint("tasks", __name__)
 
 STATUSES = {"todo": "To do", "doing": "In progress", "done": "Done"}
+MAX_SEARCH = 100
 
 
 def get_task(task_id):
@@ -45,9 +46,17 @@ def read_form():
     return values, error
 
 
+def like_pattern(word):
+    """Return a LIKE pattern that finds the word anywhere, treating % and _ as normal text."""
+    for special in ("\\", "%", "_"):
+        word = word.replace(special, "\\" + special)
+    return f"%{word}%"
+
+
 @bp.get("/")
 @login_required
 def index():
+    search = request.args.get("q", "").strip()[:MAX_SEARCH]
     status = request.args.get("status", "")
     if status not in STATUSES:
         status = ""  # Unknown or missing: show every status.
@@ -58,6 +67,10 @@ def index():
     if status:
         where += " AND status = ?"
         params.append(status)
+    for word in search.split():
+        # Every word must be in the title or the description. The brackets keep OR inside AND.
+        where += r" AND (title LIKE ? ESCAPE '\' OR description LIKE ? ESCAPE '\')"
+        params += [like_pattern(word)] * 2
 
     tasks = (
         get_db()
@@ -73,6 +86,8 @@ def index():
         tasks=tasks,
         statuses=STATUSES,
         status=status,
+        search=search,
+        max_search=MAX_SEARCH,
         today=date.today().isoformat(),
     )
 
