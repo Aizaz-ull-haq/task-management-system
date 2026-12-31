@@ -9,7 +9,17 @@
 <body>
   <header>
     <a class="brand" href="/">Task Management System</a>
-    <nav>{% block nav %}{% endblock %}</nav>
+    <nav>
+      {% if g.user %}
+        <span class="muted">{{ g.user.username }}</span>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="link" type="submit">Sign out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}">Sign in</a>
+      {% endif %}
+    </nav>
   </header>
   <main>
     {% for category, message in get_flashed_messages(with_categories=true) %}
