@@ -24,6 +24,7 @@ button.danger { color: var(--bad); }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: .6rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
 .muted { color: var(--muted); }
+.overdue { color: var(--bad); }
 .message { padding: .6rem 1rem; border-radius: 6px; background: #e1f0e6; }
 .message.error { background: #fae3e3; }
 :focus-visible { outline: 3px solid #e09b1a; outline-offset: 2px; }
