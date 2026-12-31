@@ -101,6 +101,18 @@ def edit(task_id):
     return render_template("tasks/form.html", task=values, statuses=STATUSES, heading="Edit task")
 
 
+@bp.post("/tasks/<int:task_id>/done")
+@login_required
+def mark_done(task_id):
+    get_task(task_id)
+    with get_db() as db:
+        db.execute(
+            "UPDATE tasks SET status = 'done' WHERE id = ? AND user_id = ?", (task_id, g.user["id"])
+        )
+    flash("Task marked as done.", "success")
+    return redirect(url_for("tasks.index"))
+
+
 @bp.post("/tasks/<int:task_id>/delete")
 @login_required
 def delete(task_id):
