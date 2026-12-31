@@ -27,6 +27,6 @@
     {% endfor %}
     {% block content %}{% endblock %}
   </main>
-  <footer>Version {{ app_version }}</footer>
+  <footer>Version {{ app_version[:7] }}{% if "-" in app_version %}, released by {{ app_version.split("-")[1] }}{% endif %}</footer>
 </body>
 </html>

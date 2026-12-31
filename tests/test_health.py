@@ -14,3 +14,8 @@ def test_health_fails_when_database_is_broken(app, client):
     response = client.get("/health")
     assert response.status_code == 503
     assert response.json["status"] == "error"
+
+
+def test_footer_shows_version_and_pipeline(app, client):
+    app.config["APP_VERSION"] = "0123456789abcdef-jenkins"
+    assert b"Version 0123456, released by jenkins" in client.get("/login").data
