@@ -40,7 +40,7 @@ def create_app(test_config=None):
 
     @app.context_processor
     def show_version():
-        return {"app_version": app.config["APP_VERSION"][:7]}
+        return {"app_version": app.config["APP_VERSION"]}
 
     app.logger.info("Started version %s", app.config["APP_VERSION"])
     return app
