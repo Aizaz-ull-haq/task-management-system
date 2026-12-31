@@ -39,6 +39,20 @@ Run the checks:
 .\.venv\Scripts\python.exe -m ruff check .
 ```
 
+## Run it with Docker
+
+```powershell
+Copy-Item .env.example .env    # then put a long random value in SECRET_KEY
+docker build --build-arg APP_VERSION=$(git rev-parse HEAD) -t task-management-system .
+docker run -d --name tasks -p 8000:8000 --env-file .env -v tasks-data:/data task-management-system
+docker logs tasks              # see the logs
+docker stop tasks; docker rm tasks
+```
+
+Open http://localhost:8000. The `tasks-data` volume keeps the data when the
+container is removed. Images are published at
+https://hub.docker.com/r/aizazullhaq/task-management-system, tagged with the commit ID.
+
 ## Settings
 
 All settings are environment variables. Never commit real secret values.
