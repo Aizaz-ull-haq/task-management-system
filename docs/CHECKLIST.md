@@ -18,9 +18,16 @@ Status on 1 January 2027. "Needs the team" means a person has to do it.
 | 9. Azure setup | Done | App Service in Malaysia West |
 | 10. Both pipelines deploy the same app | Done | `/health` shows which pipeline released it |
 | 11. Scenarios A, B and C | Done on both | Pull requests #22 to #26 |
-| 11. Scenario D, rollback | Done on GitHub Actions | Jenkins: not done yet |
-| 12. Monitoring and availability | Done | Health check, alert, logs and `availability.yml` |
-| Contributions from every member | **Needs the team** | Only Aizaz has commits so far |
+| 11. Scenario D, rollback | Done on both | Jenkins builds 6 and 7, and Deploy runs 9 to 11 |
+| 12. Monitoring and availability | Done | Health check, alert, logs and `availability.yml` (passed when run by hand) |
+| Contributions from every member | **Needs the team** | Only Aizaz has commits so far. Haroon: #4. Faizan: #5. Maimoona has no task |
+
+## Demonstration steps
+
+| Steps in the brief | Status |
+|---|---|
+| 1 to 15 | Ready: `DEMO-GUIDE.md` has a script for each one |
+| Practice run by the whole team | **Needs the team** |
 
 ## The 15 submission items
 
@@ -32,7 +39,7 @@ Status on 1 January 2027. "Needs the team" means a person has to do it.
 | 4 | Dockerfile | [Dockerfile](../Dockerfile) |
 | 5 | Jenkinsfile | [Jenkinsfile](../Jenkinsfile) |
 | 6 | Workflow files | [.github/workflows](../.github/workflows) |
-| 7 | Jenkins screenshots | `D:\Projects\screenshots\phase-6-jenkins` and `phase-8-scenarios` |
+| 7 | Jenkins screenshots | `screenshots/phase-6-jenkins` and `phase-8-scenarios` in the submission folder |
 | 8 | GitHub Actions screenshots | `phase-5-github-actions` and `phase-8-scenarios` |
 | 9 | Azure deployment screenshots | `phase-4-azure` and `phase-9-monitoring` |
 | 10 | Failed pipeline screenshots | `phase-8-scenarios`, files that start with B |

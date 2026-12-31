@@ -7,7 +7,7 @@ explain every step.
 
 1. Close other apps. The laptop has only 8 GB of memory.
 2. Start Docker Desktop and wait for "Engine running".
-3. In the project folder: `docker compose -f jenkins/docker-compose.yml up -d`
+3. In PowerShell: `cd D:\Projects\task-management-system`, then `docker compose -f jenkins/docker-compose.yml up -d`
 4. Sign in at http://localhost:8080 (user `admin`).
 5. Open these tabs: the repository, its Actions page, the project board, Docker
    Hub, the Azure portal and https://tms-flask-bc4198.azurewebsites.net/health
