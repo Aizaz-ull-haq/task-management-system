@@ -100,3 +100,21 @@ def test_search_only_shows_own_tasks(user, sign_in, search):
     for status in ("", "todo"):
         page = user.get("/", query_string={"q": search, "status": status}).data
         assert b"My tasks (0)" in page and b"Secret plan" not in page
+
+
+@pytest.mark.parametrize("query", ["q=holiday", "q=milk&status=done"])
+def test_message_when_nothing_matches(user, query):
+    page = user.get(f"/?{query}").data
+    assert b"No tasks match" in page and b"no tasks yet" not in page
+
+
+def test_message_when_no_task_has_the_status(sign_in):
+    user = sign_in()
+    add_task(user, "Buy milk", "todo")
+    page = user.get("/?status=done").data
+    assert b"No tasks match" in page and b"no tasks yet" not in page
+
+
+def test_message_for_a_new_user_is_unchanged(sign_in):
+    page = sign_in().get("/").data
+    assert b"no tasks yet" in page and b"No tasks match" not in page

@@ -56,6 +56,8 @@
       </tbody>
     </table>
   </div>
+  {% elif search or status %}
+  <p>No tasks match your search or filter. <a href="{{ url_for('tasks.index') }}">Show all tasks</a></p>
   {% else %}
   <p>You have no tasks yet. Create your first one.</p>
   {% endif %}
