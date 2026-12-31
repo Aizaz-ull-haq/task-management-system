@@ -22,6 +22,12 @@
             {% endif %}
           </td>
           <td>
+            {% if task.status != "done" %}
+            <form method="post" action="{{ url_for('tasks.mark_done', task_id=task.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="link" type="submit">Mark done</button>
+            </form>
+            {% endif %}
             <a href="{{ url_for('tasks.edit', task_id=task.id) }}">Edit</a>
             <form method="post" action="{{ url_for('tasks.delete', task_id=task.id) }}"
               onsubmit="return confirm('Delete this task?')">
