@@ -15,7 +15,12 @@
         <tr>
           <td><strong>{{ task.title }}</strong><br><span class="muted">{{ task.description }}</span></td>
           <td>{{ statuses[task.status] }}</td>
-          <td>{{ task.due_date or "None" }}</td>
+          <td>
+            {{ task.due_date or "None" }}
+            {% if task.due_date and task.due_date < today and task.status != "done" %}
+              <strong class="overdue">Overdue</strong>
+            {% endif %}
+          </td>
           <td>
             <a href="{{ url_for('tasks.edit', task_id=task.id) }}">Edit</a>
             <form method="post" action="{{ url_for('tasks.delete', task_id=task.id) }}"

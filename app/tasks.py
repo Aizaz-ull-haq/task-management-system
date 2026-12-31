@@ -57,7 +57,9 @@ def index():
         )
         .fetchall()
     )
-    return render_template("tasks/index.html", tasks=tasks, statuses=STATUSES)
+    return render_template(
+        "tasks/index.html", tasks=tasks, statuses=STATUSES, today=date.today().isoformat()
+    )
 
 
 @bp.route("/tasks/new", methods=("GET", "POST"))
