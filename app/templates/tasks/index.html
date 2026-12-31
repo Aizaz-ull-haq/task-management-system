@@ -6,6 +6,18 @@
     <h1>My tasks ({{ tasks|length }})</h1>
     <a class="button" href="{{ url_for('tasks.create') }}">New task</a>
   </div>
+  <form class="filters" method="get" action="{{ url_for('tasks.index') }}">
+    <div>
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        <option value="">All</option>
+        {% for value, label in statuses.items() %}
+          <option value="{{ value }}" {% if value == status %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit">Apply</button>
+  </form>
   {% if tasks %}
   <div class="table">
     <table>

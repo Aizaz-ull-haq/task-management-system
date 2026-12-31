@@ -48,17 +48,32 @@ def read_form():
 @bp.get("/")
 @login_required
 def index():
+    status = request.args.get("status", "")
+    if status not in STATUSES:
+        status = ""  # Unknown or missing: show every status.
+
+    # Only fixed text goes into the SQL. User values are always passed as parameters.
+    where = "user_id = ?"
+    params = [g.user["id"]]
+    if status:
+        where += " AND status = ?"
+        params.append(status)
+
     tasks = (
         get_db()
         .execute(
-            "SELECT * FROM tasks WHERE user_id = ?"
+            f"SELECT * FROM tasks WHERE {where}"
             " ORDER BY status = 'done', due_date IS NULL OR due_date = '', due_date, id DESC",
-            (g.user["id"],),
+            params,
         )
         .fetchall()
     )
     return render_template(
-        "tasks/index.html", tasks=tasks, statuses=STATUSES, today=date.today().isoformat()
+        "tasks/index.html",
+        tasks=tasks,
+        statuses=STATUSES,
+        status=status,
+        today=date.today().isoformat(),
     )
 
 
