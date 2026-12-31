@@ -44,3 +44,10 @@ def test_text_is_escaped(sign_in):
     user = sign_in()
     user.post("/tasks/new", data={**TASK, "title": "<script>alert(1)</script>"})
     assert b"<script>alert(1)" not in user.get("/").data
+
+
+def test_list_shows_how_many_tasks_there_are(sign_in):
+    user = sign_in()
+    assert b"My tasks (0)" in user.get("/").data
+    user.post("/tasks/new", data=TASK)
+    assert b"My tasks (1)" in user.get("/").data

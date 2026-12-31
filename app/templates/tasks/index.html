@@ -3,7 +3,7 @@
 {% block content %}
 <section class="card">
   <div class="bar">
-    <h1>My tasks</h1>
+    <h1>My tasks ({{ tasks|length }})</h1>
     <a class="button" href="{{ url_for('tasks.create') }}">New task</a>
   </div>
   {% if tasks %}
