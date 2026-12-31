@@ -7,7 +7,7 @@ from pathlib import Path
 
 from flask import Flask
 
-from . import auth, csrf, db, health, tasks
+from . import auth, categories, csrf, db, health, tasks
 
 
 def create_app(test_config=None):
@@ -37,6 +37,7 @@ def create_app(test_config=None):
     app.register_blueprint(health.bp)
     app.register_blueprint(auth.bp)
     app.register_blueprint(tasks.bp)
+    app.register_blueprint(categories.bp)
 
     @app.context_processor
     def show_version():

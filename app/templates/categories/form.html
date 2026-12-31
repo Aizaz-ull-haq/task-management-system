@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ heading }} - Task Management System{% endblock %}
+
+{% block content %}
+<section class="card narrow">
+    <h1>{{ heading }}</h1>
+
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label for="name">Category Name</label>
+        <input
+            id="name"
+            name="name"
+            type="text"
+            maxlength="50"
+            required
+            value="{{ name }}"
+        >
+
+        <p class="actions">
+            <button type="submit">Save Category</button>
+            <a href="{{ url_for('categories.index') }}">Cancel</a>
+        </p>
+    </form>
+</section>
+{% endblock %}

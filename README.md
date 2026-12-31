@@ -9,7 +9,7 @@ Actions and Microsoft Azure.
 
 - **Login:** register, sign in and sign out, with hashed passwords
 - **Tasks:** create, list, edit and delete your own tasks
-- **Categories:** planned, see issue #4
+- **Categories:** create, rename and delete your own categories, and assign them to tasks
 - **Search and filters:** planned, see issue #5
 - **Health check:** `/health` shows the status and the version that is running
 
