@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Categories - Task Management System{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="bar">
+    <h1>My Categories</h1>
+    <a class="button" href="{{ url_for('categories.create') }}">Add New Category</a>
+  </div>
+  {% if categories %}
+  <div class="table">
+    <table>
+      <thead><tr><th>Category</th><th>Actions</th></tr></thead>
+      <tbody>
+      {% for category in categories %}
+        <tr>
+          <td>{{ category.name }}</td>
+          <td>
+            <a href="{{ url_for('categories.edit', category_id=category.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('categories.delete', category_id=category.id) }}"
+              onsubmit="return confirm('Delete this category? Its tasks will be kept.')">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="link danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>You haven't created any categories yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
