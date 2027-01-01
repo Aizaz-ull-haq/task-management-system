@@ -32,7 +32,7 @@ Pipelines take a few minutes. Start a run, then explain the files while it works
 | 4 | `Dockerfile`, Docker Hub tags | "The Dockerfile is a recipe. It installs the packages, copies the code and runs as a normal user, not root. Each tag is a commit ID, so we know exactly which code is inside." |
 | 5 | Jenkins dashboard | "Jenkins runs in Docker on our laptop. GitHub can't reach a laptop, so Jenkins checks GitHub every 2 minutes instead of using a webhook." |
 | 6 | Jenkins: open `main` > Build Now | "Each box is one stage. If one fails, the later ones don't run." |
-| 7 | `Jenkinsfile` | "The pipeline is code in our repository, so changes to it are reviewed too. Secrets come from Jenkins's credential store." |
+| 7 | `Jenkinsfile` | "The pipeline is code in our repository, so every change to it is recorded. Secrets come from Jenkins's credential store." |
 | 8 | Actions page, the latest Deploy run | "The same steps, but on a computer GitHub gives us for a few minutes." |
 | 9 | `ci.yml` and `deploy.yml` | "`on` is the trigger, `jobs` run on a runner, and `steps` are the commands. `needs` makes one job wait for another." |
 | 10 | Azure portal: resource group, web app | "App Service runs our container, so we don't manage a server. The database is in `/home`, which survives restarts." |

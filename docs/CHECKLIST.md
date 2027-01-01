@@ -6,11 +6,11 @@ Status on 1 January 2027. "Needs the team" means a person has to do it.
 
 | Step | Status | Evidence or what is missing |
 |---|---|---|
-| 1. Web app with 2 to 3 modules | Done | Login, tasks and health check. Categories (#4) and search (#5) are planned |
+| 1. Web app with 2 to 3 modules | Done | Login, tasks, categories (Haroon, #28), search and filters (Faizan, #29) |
 | 2. GitHub repository, README, collaborators | Done | Haroon and Faizan have joined. Maimoona's GitHub username wasn't found |
 | 3. Git commands, branches, merge conflict | Done | Conflict in pull request #18 |
 | 4. Issues, project board, pull requests | Done | 11 Issues and a public board |
-| 4. Review other members' code | **Needs the team** | No pull request has a teammate review yet |
+| 4. Review other members' code | **Not done** | Changes were tested with Claude Code and merged without teammate review because of time |
 | 5. Docker: build, run, logs, push, run elsewhere | Done | Azure runs the image from Docker Hub |
 | 6. Jenkins in Docker, credentials, automatic trigger | Done | Checks GitHub every 2 minutes |
 | 7. Jenkinsfile with all 8 stages | Done | Builds 2, 3 and 4 of `main` deployed to Azure |
@@ -20,7 +20,7 @@ Status on 1 January 2027. "Needs the team" means a person has to do it.
 | 11. Scenarios A, B and C | Done on both | Pull requests #22 to #26 |
 | 11. Scenario D, rollback | Done on both | Jenkins builds 6 and 7, and Deploy runs 9 to 11 |
 | 12. Monitoring and availability | Done | Health check, alert, logs and `availability.yml` (passed when run by hand) |
-| Contributions from every member | **Needs the team** | Only Aizaz has commits so far. Haroon: #4. Faizan: #5. Maimoona has no task |
+| Contributions from every member | **Partly done** | Aizaz, Haroon and Faizan have commits on `main`. Maimoona has none |
 
 ## Demonstration steps
 
@@ -47,4 +47,4 @@ Status on 1 January 2027. "Needs the team" means a person has to do it.
 | 12 | Jenkins diagram | [jenkins-pipeline.png](diagrams/jenkins-pipeline.png) |
 | 13 | GitHub Actions diagram | [github-actions-pipeline.png](diagrams/github-actions-pipeline.png) |
 | 14 | Project report | [Project-Report.docx](Project-Report.docx) |
-| 15 | Contribution details | Report, section 14. Update it after the team's work is merged |
+| 15 | Contribution details | Report, section 14 |
