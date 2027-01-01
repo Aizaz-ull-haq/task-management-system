@@ -11,6 +11,7 @@
     <a class="brand" href="/">Task Management System</a>
     <nav>
       {% if g.user %}
+        <a href="{{ url_for('categories.index') }}">Categories</a>
         <span class="muted">{{ g.user.username }}</span>
         <form method="post" action="{{ url_for('auth.logout') }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
