@@ -22,6 +22,9 @@
         <option value="{{ category.id }}" {% if category.id == task.category_id %}selected{% endif %}>{{ category.name }}</option>
       {% endfor %}
     </select>
+    {% if not categories %}
+    <p class="muted">You have no categories yet. <a href="{{ url_for('categories.create') }}">Add a category</a> first, then choose it here.</p>
+    {% endif %}
     <label for="due_date">Due date (optional)</label>
     <input id="due_date" name="due_date" type="date" value="{{ task.due_date or '' }}">
     <p class="actions"><button type="submit">Save task</button>

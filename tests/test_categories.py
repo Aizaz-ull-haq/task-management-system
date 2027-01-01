@@ -216,3 +216,15 @@ def test_category_names_are_escaped(sign_in):
     for path in ("/", "/categories/", "/categories/1/edit", "/tasks/1/edit"):
         page = user.get(path).data
         assert b"<script>alert(1)" not in page and b"&lt;script&gt;" in page
+
+
+def test_task_form_explains_how_to_add_the_first_category(sign_in):
+    user = sign_in()
+    hint = b"You have no categories yet."
+    user.post("/tasks/new", data=TASK)
+    for path in ("/tasks/new", "/tasks/1/edit"):
+        page = user.get(path).data
+        assert hint in page and b'href="/categories/new"' in page
+    add_category(user)
+    for path in ("/tasks/new", "/tasks/1/edit"):
+        assert hint not in user.get(path).data
