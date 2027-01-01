@@ -10,7 +10,7 @@ Live site: https://tms-flask-bc4198.azurewebsites.net
 
 - **Login:** register, sign in and sign out, with hashed passwords
 - **Tasks:** create, list, edit and delete your own tasks
-- **Categories:** planned, see issue #4
+- **Categories:** create, rename and delete your own categories, and assign them to tasks
 - **Search and filters:** find tasks by words in the title or description, and by status
 - **Health check:** `/health` shows the status and the version that is running
 

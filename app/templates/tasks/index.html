@@ -25,11 +25,12 @@
   {% if tasks %}
   <div class="table">
     <table>
-      <thead><tr><th>Task</th><th>Status</th><th>Due date</th><th>Actions</th></tr></thead>
+      <thead><tr><th>Task</th><th>Category</th><th>Status</th><th>Due date</th><th>Actions</th></tr></thead>
       <tbody>
       {% for task in tasks %}
         <tr>
           <td><strong>{{ task.title }}</strong><br><span class="muted">{{ task.description }}</span></td>
+          <td>{{ task.category_name or "None" }}</td>
           <td>{{ statuses[task.status] }}</td>
           <td>
             {{ task.due_date or "None" }}

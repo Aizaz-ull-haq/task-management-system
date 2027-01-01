@@ -15,6 +15,13 @@
         <option value="{{ value }}" {% if value == task.status %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
+    <label for="category_id">Category (optional)</label>
+    <select id="category_id" name="category_id">
+      <option value="">No category</option>
+      {% for category in categories %}
+        <option value="{{ category.id }}" {% if category.id == task.category_id %}selected{% endif %}>{{ category.name }}</option>
+      {% endfor %}
+    </select>
     <label for="due_date">Due date (optional)</label>
     <input id="due_date" name="due_date" type="date" value="{{ task.due_date or '' }}">
     <p class="actions"><button type="submit">Save task</button>

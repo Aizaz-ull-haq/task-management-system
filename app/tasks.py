@@ -25,12 +25,25 @@ def get_task(task_id):
     return task
 
 
-def read_form():
+def get_categories():
+    """Return the signed-in user's categories, for the task form."""
+    return (
+        get_db()
+        .execute("SELECT id, name FROM categories WHERE user_id = ? ORDER BY name", (g.user["id"],))
+        .fetchall()
+    )
+
+
+def read_form(categories):
     """Return the submitted values and an error message (or None)."""
     values = {
         name: request.form.get(name, "").strip()
         for name in ("title", "description", "status", "due_date")
     }
+    # Only the user's own categories are accepted. No category is saved as NULL.
+    category_ids = {str(category["id"]): category["id"] for category in categories}
+    chosen = request.form.get("category_id", "").strip()
+    values["category_id"] = category_ids.get(chosen)
     error = None
     if not 1 <= len(values["title"]) <= 100:
         error = "Enter a title with up to 100 characters."
@@ -38,6 +51,8 @@ def read_form():
         error = "Keep the description under 1000 characters."
     elif values["status"] not in STATUSES:
         error = "Choose a status from the list."
+    elif chosen and chosen not in category_ids:
+        error = "Choose a category from the list."
     elif values["due_date"]:
         try:
             values["due_date"] = date.fromisoformat(values["due_date"]).isoformat()
@@ -62,7 +77,7 @@ def index():
         status = ""  # Unknown or missing: show every status.
 
     # Only fixed text goes into the SQL. User values are always passed as parameters.
-    where = "user_id = ?"
+    where = "tasks.user_id = ?"
     params = [g.user["id"]]
     if status:
         where += " AND status = ?"
@@ -75,8 +90,11 @@ def index():
     tasks = (
         get_db()
         .execute(
-            f"SELECT * FROM tasks WHERE {where}"
-            " ORDER BY status = 'done', due_date IS NULL OR due_date = '', due_date, id DESC",
+            "SELECT tasks.*, categories.name AS category_name FROM tasks"
+            " LEFT JOIN categories ON categories.id = tasks.category_id"
+            " AND categories.user_id = tasks.user_id"
+            f" WHERE {where}"
+            " ORDER BY status = 'done', due_date IS NULL OR due_date = '', due_date, tasks.id DESC",
             params,
         )
         .fetchall()
@@ -95,40 +113,54 @@ def index():
 @bp.route("/tasks/new", methods=("GET", "POST"))
 @login_required
 def create():
-    values = {"title": "", "description": "", "status": "todo", "due_date": ""}
+    values = {"title": "", "description": "", "status": "todo", "due_date": "", "category_id": None}
+    categories = get_categories()
     if request.method == "POST":
-        values, error = read_form()
+        values, error = read_form(categories)
         if error is None:
             with get_db() as db:
                 db.execute(
-                    "INSERT INTO tasks (user_id, title, description, status, due_date)"
-                    " VALUES (:user_id, :title, :description, :status, :due_date)",
+                    "INSERT INTO tasks (user_id, category_id, title, description, status, due_date)"
+                    " VALUES (:user_id, :category_id, :title, :description, :status, :due_date)",
                     {**values, "user_id": g.user["id"]},
                 )
             flash("Task created.", "success")
             return redirect(url_for("tasks.index"))
         flash(error, "error")
-    return render_template("tasks/form.html", task=values, statuses=STATUSES, heading="New task")
+    return render_template(
+        "tasks/form.html",
+        task=values,
+        statuses=STATUSES,
+        categories=categories,
+        heading="New task",
+    )
 
 
 @bp.route("/tasks/<int:task_id>/edit", methods=("GET", "POST"))
 @login_required
 def edit(task_id):
     values = get_task(task_id)
+    categories = get_categories()
     if request.method == "POST":
-        values, error = read_form()
+        values, error = read_form(categories)
         if error is None:
             with get_db() as db:
                 db.execute(
                     "UPDATE tasks SET title = :title, description = :description,"
-                    " status = :status, due_date = :due_date"
+                    " status = :status, due_date = :due_date, category_id = :category_id"
                     " WHERE id = :id AND user_id = :user_id",
                     {**values, "id": task_id, "user_id": g.user["id"]},
                 )
             flash("Task updated.", "success")
             return redirect(url_for("tasks.index"))
         flash(error, "error")
-    return render_template("tasks/form.html", task=values, statuses=STATUSES, heading="Edit task")
+    return render_template(
+        "tasks/form.html",
+        task=values,
+        statuses=STATUSES,
+        categories=categories,
+        heading="Edit task",
+    )
 
 
 @bp.post("/tasks/<int:task_id>/done")
