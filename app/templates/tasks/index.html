@@ -6,6 +6,22 @@
     <h1>My tasks ({{ tasks|length }})</h1>
     <a class="button" href="{{ url_for('tasks.create') }}">New task</a>
   </div>
+  <form class="filters" method="get" action="{{ url_for('tasks.index') }}">
+    <div>
+      <label for="q">Search</label>
+      <input id="q" name="q" type="search" value="{{ search }}" maxlength="{{ max_search }}">
+    </div>
+    <div>
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        <option value="">All</option>
+        {% for value, label in statuses.items() %}
+          <option value="{{ value }}" {% if value == status %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit">Apply</button>
+  </form>
   {% if tasks %}
   <div class="table">
     <table>
@@ -41,6 +57,8 @@
       </tbody>
     </table>
   </div>
+  {% elif search or status %}
+  <p>No tasks match your search or filter. <a href="{{ url_for('tasks.index') }}">Show all tasks</a></p>
   {% else %}
   <p>You have no tasks yet. Create your first one.</p>
   {% endif %}

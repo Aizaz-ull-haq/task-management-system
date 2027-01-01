@@ -20,6 +20,7 @@ button.link { padding: 0; color: var(--accent); background: none; text-decoratio
 button.danger { color: var(--bad); }
 .actions { margin-top: 1rem; }
 .bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .8rem; margin-bottom: 1rem; }
 .table { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: .6rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }

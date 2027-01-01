@@ -10,6 +10,7 @@ from .db import get_db
 bp = Blueprint("tasks", __name__)
 
 STATUSES = {"todo": "To do", "doing": "In progress", "done": "Done"}
+MAX_SEARCH = 100
 
 
 def get_task(task_id):
@@ -60,23 +61,52 @@ def read_form(categories):
     return values, error
 
 
+def like_pattern(word):
+    """Return a LIKE pattern that finds the word anywhere, treating % and _ as normal text."""
+    for special in ("\\", "%", "_"):
+        word = word.replace(special, "\\" + special)
+    return f"%{word}%"
+
+
 @bp.get("/")
 @login_required
 def index():
+    search = request.args.get("q", "").strip()[:MAX_SEARCH]
+    status = request.args.get("status", "")
+    if status not in STATUSES:
+        status = ""  # Unknown or missing: show every status.
+
+    # Only fixed text goes into the SQL. User values are always passed as parameters.
+    where = "tasks.user_id = ?"
+    params = [g.user["id"]]
+    if status:
+        where += " AND status = ?"
+        params.append(status)
+    for word in search.split():
+        # Every word must be in the title or the description. The brackets keep OR inside AND.
+        where += r" AND (title LIKE ? ESCAPE '\' OR description LIKE ? ESCAPE '\')"
+        params += [like_pattern(word)] * 2
+
     tasks = (
         get_db()
         .execute(
             "SELECT tasks.*, categories.name AS category_name FROM tasks"
             " LEFT JOIN categories ON categories.id = tasks.category_id"
             " AND categories.user_id = tasks.user_id"
-            " WHERE tasks.user_id = ?"
+            f" WHERE {where}"
             " ORDER BY status = 'done', due_date IS NULL OR due_date = '', due_date, tasks.id DESC",
-            (g.user["id"],),
+            params,
         )
         .fetchall()
     )
     return render_template(
-        "tasks/index.html", tasks=tasks, statuses=STATUSES, today=date.today().isoformat()
+        "tasks/index.html",
+        tasks=tasks,
+        statuses=STATUSES,
+        status=status,
+        search=search,
+        max_search=MAX_SEARCH,
+        today=date.today().isoformat(),
     )
 
 
