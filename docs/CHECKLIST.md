@@ -10,7 +10,7 @@ Status on 1 January 2027. "Needs the team" means a person has to do it.
 | 2. GitHub repository, README, collaborators | Done | Haroon and Faizan have joined. Maimoona's GitHub username wasn't found |
 | 3. Git commands, branches, merge conflict | Done | Conflict in pull request #18 |
 | 4. Issues, project board, pull requests | Done | 11 Issues and a public board |
-| 4. Review other members' code | **Not done** | Changes were tested with Claude Code and merged without teammate review because of time |
+| 4. Review other members' code | **Not done** | Changes were tested with Claude Code and merged without teammate review because of time. #28 has one approval without comments, added after the merge |
 | 5. Docker: build, run, logs, push, run elsewhere | Done | Azure runs the image from Docker Hub |
 | 6. Jenkins in Docker, credentials, automatic trigger | Done | Checks GitHub every 2 minutes |
 | 7. Jenkinsfile with all 8 stages | Done | Builds 2, 3 and 4 of `main` deployed to Azure |
